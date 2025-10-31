@@ -1,0 +1,73 @@
+.home-container {
+    padding: 20px;
+    text-align: center;
+}
+
+/* home.css */
+
+.home-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    background-color: #f7f9fc;
+    padding: 40px 20px;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.home-container h1 {
+    font-size: 2.2rem;
+    color: #2f3640;
+    margin-bottom: 15px;
+}
+
+.home-container p {
+    font-size: 1.1rem;
+    color: #636e72;
+    margin-bottom: 30px;
+}
+
+.home-container button {
+    margin: 8px;
+    font-size: 0.95rem;
+    text-transform: none;
+    padding: 10px 20px;
+    transition: background 0.3s, transform 0.2s;
+}
+
+/* Hover effect for buttons */
+.home-container button:hover {
+    transform: translateY(-2px);
+}
+
+/* Specific colors for primary actions (optional) */
+button[routerLink="/tree"] {
+    background-color: #0097e6;
+    color: white;
+}
+
+button[routerLink="/tree"]:hover {
+    background-color: #0984e3;
+}
+
+button[routerLink="/add-position"] {
+    background-color: #6c5ce7;
+    color: white;
+}
+
+button[routerLink="/add-position"]:hover {
+    background-color: #5a4bcf;
+}
+
+button[routerLink="/positions"] {
+    background-color: #00b894;
+    color: white;
+}
+
+button[routerLink="/positions"]:hover {
+    background-color: #019875;
+}

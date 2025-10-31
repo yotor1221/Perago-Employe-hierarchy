@@ -1,0 +1,38 @@
+<div class="tree-container">
+    <h2>Organization Tree</h2>
+    <button mat-raised-button routerLink="/add-position">Add Position</button>
+    <mat-tree [dataSource]="dataSource" [treeControl]="treeControl" class="tree">
+        <!-- Node for positions with children -->
+        <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding>
+            <button mat-icon-button matTreeNodeToggle (click)="treeControl.toggle(node)">
+                <mat-icon>{{ treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right' }}</mat-icon>
+            </button>
+            <a [routerLink]="['/position', node.id]" class="node-link">
+                <span class="name">Name: {{ node.name }} |</span>
+                <span class="details"> ID: {{ node.id }} </span>
+                <span class="details"> Parent: {{ node.parentId || 'None' }} |</span>
+                <span class="details"> {{ node.description }} | </span>
+            </a>
+            <button mat-icon-button color="warn" (click)="onDelete(node.id)">
+                <mat-icon>delete</mat-icon>
+            </button>
+        </mat-tree-node>
+
+        <!-- Node for positions without children -->
+        <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
+            <button mat-icon-button disabled>
+                <mat-icon>chevron_right</mat-icon>
+            </button>
+            <a [routerLink]="['/position', node.id]" class="node-link">
+                <span class="name">Name: {{ node.name }} | </span>
+                <span class="details"> ID: {{ node.id }} |</span>
+                <span class="details"> Parent: {{ node.parentId || 'None' }} |</span>
+                <span class="details"> {{ node.description }} |</span>
+            </a>
+
+            <button mat-icon-button color="warn" (click)="onDelete(node.id)">
+                <mat-icon>delete</mat-icon>
+            </button>
+        </mat-tree-node>
+    </mat-tree>
+</div>

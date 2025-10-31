@@ -1,0 +1,7 @@
+<div [style.margin-left.px]="node.level * 20" class="node">
+    <span class="name">{{ node.name }}</span>
+    <button mat-button (click)="onViewChildren()">View Children</button>
+    <button mat-icon-button color="warn" (click)="onDelete()">
+        <mat-icon>delete</mat-icon>
+    </button>
+</div>

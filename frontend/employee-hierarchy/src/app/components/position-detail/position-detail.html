@@ -1,0 +1,47 @@
+<div class="details-container">
+    <mat-card *ngIf="position; else loading" class="position-card">
+        <mat-card-header>
+            <mat-card-title class="position-title">{{ position.name }}</mat-card-title>
+            <mat-card-subtitle class="position-subtitle">{{ position.description }}</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content class="position-content">
+            <p><strong>ID:</strong> {{ position.id }}</p>
+            <p><strong>Reports To:</strong> {{ position.parentId || 'None (Root)' }}</p>
+
+            <h3 class="children-title">Childrens:</h3>
+
+            <mat-tree [dataSource]="childrenDataSource" [treeControl]="childrenTreeControl" class="children-tree">
+                <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding class="tree-node">
+                    <button mat-icon-button matTreeNodeToggle>
+                        <mat-icon>{{ childrenTreeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'
+                            }}</mat-icon>
+                    </button>
+                    <a [routerLink]="['/position', node.id]" class="tree-link">
+                        {{ node.name }} (ID: {{ node.id }}, Parent: {{ node.parentId || 'None' }}) - {{ node.description
+                        }}
+                    </a>
+                </mat-tree-node>
+
+                <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding class="tree-node">
+                    <button mat-icon-button disabled>
+                        <mat-icon>chevron_right</mat-icon>
+                    </button>
+                    <a [routerLink]="['/position', node.id]" class="tree-link">
+                        {{ node.name }} (ID: {{ node.id }}, Parent: {{ node.parentId || 'None' }}) - {{ node.description
+                        }}
+                    </a>
+                </mat-tree-node>
+            </mat-tree>
+        </mat-card-content>
+
+        <mat-card-actions class="position-actions">
+            <button mat-raised-button color="primary" [routerLink]="['/edit-position', position.id]">Edit</button>
+            <button mat-raised-button color="accent" routerLink="/tree">Back to Tree</button>
+        </mat-card-actions>
+    </mat-card>
+
+    <ng-template #loading>
+        <p class="loading-text">Loading...</p>
+    </ng-template>
+</div>

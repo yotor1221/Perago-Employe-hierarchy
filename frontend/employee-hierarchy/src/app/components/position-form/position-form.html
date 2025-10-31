@@ -1,0 +1,28 @@
+<div class="form-container">
+    <h2>{{ isEdit ? 'Edit Position' : 'Add New Position' }}</h2>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="fill">
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="name">
+            <mat-error *ngIf="form.get('name')?.invalid">Name is required</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description" rows="4"></textarea>
+            <mat-error *ngIf="form.get('description')?.invalid">Description is required</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>Reports To (Parent)</mat-label>
+            <mat-select formControlName="parentId">
+                <mat-option [value]="''">Root (No Parent)</mat-option>
+                <mat-option *ngFor="let pos of positions" [value]="pos.id">{{ pos.name }}</mat-option>
+            </mat-select>
+        </mat-form-field>
+        <div class="actions">
+            <button mat-raised-button type="submit" color="primary" [disabled]="form.invalid">
+                {{ isEdit ? 'Update' : 'Create' }}
+            </button>
+            <button mat-button type="button" routerLink="/tree">Cancel</button>
+        </div>
+    </form>
+</div>

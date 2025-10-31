@@ -1,0 +1,35 @@
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Organization Hierarchy</h5>
+        <button class="btn btn-sm btn-outline-secondary" (click)="refreshTree()" [disabled]="loading">
+            @if (loading) {
+            <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+            }
+            Refresh
+        </button>
+    </div>
+    <div class="card-body">
+        @if (loading) {
+        <div class="text-center py-4">
+            <div class="spinner-border" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2 mb-0">Loading organization structure...</p>
+        </div>
+        } @else {
+        @if (rootPositions.length === 0) {
+        <div class="text-muted text-center py-4">
+            <p class="mb-1">No positions found.</p>
+            <p class="mb-0">Add your first position to get started!</p>
+        </div>
+        } @else {
+        <div class="org-tree">
+            @for (position of rootPositions; track position.id) {
+            <app-org-node [position]="position" [level]="0" (positionSelected)="onPositionSelect($event)">
+            </app-org-node>
+            }
+        </div>
+        }
+        }
+    </div>
+</div>

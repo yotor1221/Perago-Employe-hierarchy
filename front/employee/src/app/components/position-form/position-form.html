@@ -1,0 +1,67 @@
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">{{ isEditing ? 'Edit Position' : 'Add New Position' }}</h5>
+    </div>
+    <div class="card-body">
+        <form [formGroup]="positionForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+                <label for="name" class="form-label">Position Name *</label>
+                <input type="text" class="form-control" id="name" formControlName="name"
+                    [class.is-invalid]="positionForm.get('name')?.invalid && positionForm.get('name')?.touched"
+                    placeholder="e.g., CEO, CTO, Developer">
+                @if (positionForm.get('name')?.invalid && positionForm.get('name')?.touched) {
+                <div class="invalid-feedback">
+                    @if (positionForm.get('name')?.errors?.['required']) {
+                    <div>Position name is required.</div>
+                    }
+                    @if (positionForm.get('name')?.errors?.['minlength']) {
+                    <div>Position name must be at least 2 characters long.</div>
+                    }
+                </div>
+                }
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Description *</label>
+                <textarea class="form-control" id="description" formControlName="description"
+                    [class.is-invalid]="positionForm.get('description')?.invalid && positionForm.get('description')?.touched"
+                    rows="3" placeholder="Describe the responsibilities of this position">
+        </textarea>
+                @if (positionForm.get('description')?.invalid && positionForm.get('description')?.touched) {
+                <div class="invalid-feedback">
+                    Description is required.
+                </div>
+                }
+            </div>
+
+            <div class="mb-3">
+                <label for="parentId" class="form-label">Reports To</label>
+                <select class="form-select" id="parentId" formControlName="parentId">
+                    <option [value]="null">No Manager (Top Level)</option>
+                    @for (pos of positions; track pos.id) {
+                    <option [value]="pos.id">{{ pos.name }}</option>
+                    }
+                </select>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary" [disabled]="submitting">
+                    @if (submitting) {
+                    <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+                    }
+                    {{ isEditing ? 'Update' : 'Create' }} Position
+                </button>
+
+                <button type="button" class="btn btn-secondary" (click)="onCancel()" [disabled]="submitting">
+                    Cancel
+                </button>
+
+                @if (isEditing) {
+                <button type="button" class="btn btn-danger ms-auto" (click)="deletePosition()" [disabled]="submitting">
+                    Delete
+                </button>
+                }
+            </div>
+        </form>
+    </div>
+</div>

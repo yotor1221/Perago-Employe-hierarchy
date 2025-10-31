@@ -1,0 +1,64 @@
+.node {
+    display: flex;
+    align-items: center;
+}
+
+.name {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* org-tree-node.css */
+
+/* Node container */
+.node {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+    margin-bottom: 5px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: background 0.2s, transform 0.2s;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Hover effect */
+.node:hover {
+    background-color: #f0f0f0;
+    transform: translateY(-1px);
+}
+
+/* Node name */
+.node .name {
+    font-weight: 500;
+    color: #2f3640;
+    flex-grow: 1;
+}
+
+/* View Children button */
+.node button.mat-button {
+    background-color: #0097e6;
+    color: white;
+    margin-right: 10px;
+    text-transform: none;
+    font-size: 0.85rem;
+    transition: background 0.3s;
+}
+
+.node button.mat-button:hover {
+    background-color: #0984e3;
+}
+
+/* Delete button */
+.node button[color="warn"] {
+    color: #e84118;
+    transition: transform 0.2s;
+}
+
+.node button[color="warn"]:hover {
+    transform: scale(1.1);
+}
+
+/* Indentation is handled via [style.margin-left.px] binding in template */

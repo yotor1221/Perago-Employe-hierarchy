@@ -1,0 +1,88 @@
+/* Main container */
+.details-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    background: #f9f9f9;
+}
+
+/* Card styling */
+.position-card {
+    width: 90%;
+    max-width: 800px;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Header and title */
+.position-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.position-subtitle {
+    font-size: 1rem;
+    color: #666;
+}
+
+/* Content section */
+.position-content p {
+    margin: 8px 0;
+    font-size: 0.95rem;
+    color: #444;
+}
+
+.children-title {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #1976d2;
+}
+
+/* Material tree */
+.children-tree {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 10px;
+    border: 1px solid #e0e0e0;
+}
+
+.tree-node {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+/* Tree links */
+.tree-link {
+    margin-left: 8px;
+    text-decoration: none;
+    color: #1565c0;
+    font-weight: 500;
+    display: block;
+    /* Ensures each one appears on a new line */
+    transition: color 0.2s ease;
+}
+
+.tree-link:hover {
+    color: #0d47a1;
+    text-decoration: underline;
+}
+
+/* Actions section */
+.position-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+/* Loading text */
+.loading-text {
+    text-align: center;
+    color: #999;
+    font-size: 1.1rem;
+    padding: 20px;
+}

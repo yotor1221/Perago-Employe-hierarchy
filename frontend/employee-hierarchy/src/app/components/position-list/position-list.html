@@ -1,0 +1,50 @@
+<div class="list-container">
+    <div class="new-button">
+        <h2>Position List</h2>
+        <button mat-raised-button routerLink="/add-position">Add New</button>
+        <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Search by ID</mat-label>
+            <input matInput type="number" [(ngModel)]="searchId" placeholder="Enter ID" min="1" step="1" />
+        </mat-form-field>
+        <button mat-raised-button color="accent" (click)="onSearch()" [disabled]="!searchId">
+            <mat-icon>search</mat-icon>
+            Search
+        </button>
+        <button mat-stroked-button color="warn" (click)="loadPositions()">
+            <mat-icon>refresh</mat-icon>
+            Reset
+        </button>
+    </div>
+
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+        <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Name</th>
+            <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+        </ng-container>
+        <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>ID</th>
+            <td mat-cell *matCellDef="let element">{{ element.id }}</td>
+        </ng-container>
+        <ng-container matColumnDef="description">
+            <th mat-header-cell *matHeaderCellDef>Description</th>
+            <td mat-cell *matCellDef="let element">{{ element.description }}</td>
+        </ng-container>
+        <ng-container matColumnDef="parent">
+            <th mat-header-cell *matHeaderCellDef>Reports To</th>
+            <td mat-cell *matCellDef="let element">{{ element.parentId || 'None' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let element">
+                <a mat-icon-button [routerLink]="['/edit-position', element.id]">
+                    <mat-icon>edit</mat-icon>
+                </a>
+                <button mat-icon-button color="warn" (click)="onDelete(element.id)">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+</div>
